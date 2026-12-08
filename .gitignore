@@ -31,6 +31,12 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
+# Database
+*.db
+*.sqlite
+*.sqlite3
+pgdata/
+
 # OS & Editor
 .DS_Store
 Thumbs.db
