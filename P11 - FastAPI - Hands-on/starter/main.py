@@ -32,5 +32,12 @@ def daftar_matkul(sks: int | None = None, batas: int = 6):
     return hasil[:batas]
 
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
+@app.get("/matkul/{kode}")
+def detail_matkul(kode: str):
+    for m in DATA:
+        if m["kode"].lower() == kode.lower():
+            return m
+    raise HTTPException(status_code=404, detail=f"Mata kuliah dengan kode '{kode}' tidak ditemukan")
+
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
