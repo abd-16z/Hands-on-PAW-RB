@@ -9,6 +9,7 @@ export default function Beranda() {
   const [nama, setNama] = useState("");
   const [sks, setSks] = useState("");
   const [pesan, setPesan] = useState("");
+  const [galat, setGalat] = useState({});
 
   useEffect(() => {
     fetch(API_URL)
@@ -19,6 +20,7 @@ export default function Beranda() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setGalat({});
     setPesan("");
 
     const res = await fetch(API_URL, {
@@ -37,7 +39,17 @@ export default function Beranda() {
       setPesan(`Berhasil menambahkan ${data.kode}`);
       return;
     }
-
+    
+    if (res.status === 422 && Array.isArray(data.detail)) {
+      const errorKolom = {};
+      for (const item of data.detail) {
+        const kolom = item.loc?.[1];
+        if (kolom) errorKolom[kolom] = item.msg;
+        }
+      setGalat(errorKolom);
+      return;
+    }
+    
     setPesan(typeof data.detail === "string" ? data.detail : "Gagal menambahkan data");
   }
 
@@ -49,14 +61,17 @@ export default function Beranda() {
         <div>
           <label>Kode: </label>
           <input value={kode} onChange={(e) => setKode(e.target.value)} placeholder="IF25-12345" />
+          {galat.kode && <p role="alert">{galat.kode}</p>}
         </div>
         <div>
           <label>Nama: </label>
           <input value={nama} onChange={(e) => setNama(e.target.value)} placeholder="Nama mata kuliah" />
+          {galat.nama && <p role="alert">{galat.nama}</p>}
         </div>
         <div>
           <label>SKS: </label>
           <input type="number" value={sks} onChange={(e) => setSks(e.target.value)} placeholder="1-6" />
+          {galat.sks && <p role="alert">{galat.sks}</p>}
         </div>
         <button type="submit" style={{ marginTop: 8 }}>Tambah</button>
       </form>
