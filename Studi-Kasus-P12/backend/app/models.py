@@ -1,4 +1,4 @@
-from sqlalchemy import CheckConstraint, ForeignKey, Integer, String, Text
+from sqlalchemy import CheckConstraint, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from .database import Base
 
@@ -17,8 +17,6 @@ class Resep(Base):
     judul: Mapped[str] = mapped_column(String(120), nullable=False)
     daerah: Mapped[str] = mapped_column(String(60), nullable=False)
     waktu_masak: Mapped[int] = mapped_column(Integer, nullable=False)
-    bahan: Mapped[str] = mapped_column(Text, nullable=False)
-    langkah: Mapped[str] = mapped_column(Text, nullable=False)
     kategori_id: Mapped[int] = mapped_column(ForeignKey("kategori.id"), nullable=False)
 
     kategori: Mapped["Kategori"] = relationship(back_populates="resep")

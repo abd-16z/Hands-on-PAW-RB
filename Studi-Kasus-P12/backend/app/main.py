@@ -28,8 +28,6 @@ class ResepIn(BaseModel):
     judul: str
     daerah: str
     waktu_masak: int = Field(gt=0)
-    bahan: str
-    langkah: str
     kategori_id: int
 
 
