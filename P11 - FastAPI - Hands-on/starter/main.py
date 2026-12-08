@@ -63,3 +63,10 @@ def tambah_matkul(body: MatkulIn):
     return baru
 
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, body: MatkulIn):
+    for i, m in enumerate(DATA):
+        if m["kode"].lower() == kode.lower():
+            DATA[i] = body.model_dump()
+            return DATA[i]
+    raise HTTPException(status_code=404, detail=f"Mata kuliah dengan kode '{kode}' tidak ditemukan")
