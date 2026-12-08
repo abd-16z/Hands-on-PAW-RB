@@ -1,0 +1,47 @@
+.formulir {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 480px;
+  background: #edebcd;
+  padding: 1.5rem;
+  border: 1px solid #d4cfa8;
+  border-radius: 8px;
+}
+
+.formulir label {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.formulir input,
+.formulir select {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.formulir [role='alert'] {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.formulir button {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: #4a7c3f;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .formulir button {
+    align-self: stretch;
+  }
+}
