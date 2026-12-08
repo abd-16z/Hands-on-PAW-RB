@@ -4,6 +4,10 @@ from app.models import Matkul
 db = SessionLocal()
 
 try:
+    matkul_baru = Matkul(kode="IF2199", nama="Pemrograman Lanjut", sks=3)
+    db.add(matkul_baru)
+    db.commit()
+    
     daftar_matkul = (
         db.query(Matkul)
         .filter(Matkul.sks == 3)
