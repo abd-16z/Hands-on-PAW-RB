@@ -1,12 +1,12 @@
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, Session
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 load_dotenv()
-engine = create_engine(os.environ["DATABASE_URL"])
 
-class Base(DeclarativeBase):
-    pass
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# TODO: fungsi get_db() yang membuka Session(engine) dan yield
+engine = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+Base = declarative_base()
