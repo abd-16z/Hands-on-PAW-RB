@@ -33,6 +33,25 @@ test('form menolak judul kosong', async () => {
   expect(screen.getByRole('alert')).toHaveTextContent('Judul wajib diisi, minimal 3 karakter.')
 })
 
+test('saran AI mengisi kategori yang tetap bisa diedit', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url) => {
+    if (url === 'http://localhost:8000/resep/saran') {
+      return new Response(JSON.stringify({ kategori: 'Makanan Berkuah', ringkasan: 'Saran resep berkuah dari daerah asal.' }))
+    }
+    return new Response(JSON.stringify(DATA))
+  }))
+
+  buka('/tambah')
+  await userEvent.type(screen.getByLabelText('Judul'), 'Soto Betawi')
+  await userEvent.type(screen.getByLabelText('Daerah Asal'), 'Jakarta')
+  await userEvent.click(screen.getByRole('button', { name: 'Minta Saran AI' }))
+
+  expect(await screen.findByText('Dibuat AI')).toBeInTheDocument()
+  expect(screen.getByLabelText('Kategori')).toHaveValue('Makanan Berkuah')
+  await userEvent.selectOptions(screen.getByLabelText('Kategori'), 'Makanan Ringan')
+  expect(screen.getByLabelText('Kategori')).toHaveValue('Makanan Ringan')
+})
+
 test('menampilkan alert hapus saat menghapus item', async () => {
   const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
   buka('/koleksi/1')

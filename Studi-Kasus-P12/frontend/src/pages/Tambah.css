@@ -28,6 +28,33 @@
   font-size: 0.9rem;
 }
 
+.aksi-saran {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.formulir .tombol-batal {
+  border: 1px solid #a33b32;
+  background: #fff;
+  color: #8e2d26;
+}
+
+.formulir button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.hasil-ai {
+  padding: 0.75rem;
+  border-left: 3px solid #4a7c3f;
+  background: #f7f6ec;
+}
+
+.hasil-ai p {
+  margin-bottom: 0;
+}
+
 .formulir button {
   align-self: flex-start;
   margin-top: 1rem;
